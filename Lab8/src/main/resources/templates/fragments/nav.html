@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+        <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-warning" href="/">
+                    <i class="bi bi-box-seam"></i> LAB 8 PRO
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Trang chủ</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="nav-link" href="/mailer">Gửi Email</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/index">Quản trị (Admin)</a>
+                        </li>
+                        
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                Danh mục (Global)
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li th:if="${categories == null}"><a class="dropdown-item disabled" href="#">Chưa có dữ liệu</a></li>
+                                <li th:each="cat : ${categories}">
+                                    <a class="dropdown-item" href="#" th:text="${cat.name}"></a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item" th:if="${session.user == null}">
+                            <a class="btn btn-outline-light btn-sm" href="/login">
+                                <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown" th:if="${session.user != null}">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> Xin chào, [[${session.user.fullname}]]
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="/logout"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </body>
+</html>

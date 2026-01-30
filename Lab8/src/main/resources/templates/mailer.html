@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Gửi Email</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    </head>
+    <body class="bg-light">
+        
+        <div th:replace="~{fragments/nav :: navbar}"></div>
+        
+        <div class="container mt-4">
+            <div class="card shadow border-0">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-send-check"></i> GỬI EMAIL (HÀNG ĐỢI)</h4>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <div th:if="${message != null}" class="alert alert-success d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <span th:text="${message}"></span>
+                    </div>
+                    
+                    <form action="/mailer" method="post">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Người nhận (To):</label>
+                            <input type="email" name="txtTo" class="form-control" placeholder="example@gmail.com" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tiêu đề (Subject):</label>
+                            <input type="text" name="txtSubject" class="form-control" placeholder="Nhập tiêu đề mail..." required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nội dung (Message):</label>
+                            <textarea name="txtBody" class="form-control" rows="5" placeholder="Nhập nội dung tin nhắn..." required></textarea>
+                        </div>
+                        
+                        <button class="btn btn-success"><i class="bi bi-envelope-paper"></i> Xếp hàng & Gửi</button>
+                        <a href="/" class="btn btn-secondary">Quay lại</a>
+                    </form>
+                </div>
+                <div class="card-footer bg-white">
+                    <small class="text-muted">Lưu ý: Mail sẽ được đưa vào hàng đợi và tự động gửi sau mỗi 5 giây.</small>
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>

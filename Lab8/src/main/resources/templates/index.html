@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Trang chủ Lab 8</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    </head>
+    <body class="bg-light">
+        
+        <div th:replace="~{fragments/nav :: navbar}"></div>
+        
+        <div class="container py-5">
+            <div class="p-5 mb-4 bg-white rounded-3 shadow">
+                <div class="container-fluid py-5">
+                    <h1 class="display-5 fw-bold text-primary">Lab 8: Scheduling & Interceptor</h1>
+                    <p class="col-md-8 fs-4">Chào mừng bạn đến với bài Lab 8. Ứng dụng này demo tính năng gửi Email tự động (hàng đợi) và bảo mật các đường dẫn bằng Interceptor.</p>
+                    <div class="d-flex gap-3">
+                        <a href="/mailer" class="btn btn-success btn-lg"><i class="bi bi-envelope-fill"></i> Test Gửi Mail</a>
+                        <a href="/admin/index" class="btn btn-secondary btn-lg"><i class="bi bi-shield-lock-fill"></i> Vào trang Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
